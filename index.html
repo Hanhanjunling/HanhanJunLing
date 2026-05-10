@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>憨岭寨</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: system-ui, 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: white;
+            text-align: center;
+        }
+        .card {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 2rem 3rem;
+            border-radius: 2rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #ff6b6b;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1.2rem;
+            border-radius: 40px;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 20px;
+        }
+        button:hover {
+            transform: scale(1.05);
+            background: #ee5a5a;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>✋ 你好。</h1>
+        <p>点一下按钮，它会变化 ↓</p>
+        <button id="magicBtn">✨ 点击输入文本 ✨</button>
+        <p id="message" style="margin-top: 20px; font-size: 1.1rem;"></p>
+    </div>
+
+    <script>
+        const btn = document.getElementById('magicBtn');
+        const msg = document.getElementById('message');
+        let clickCount = 0;
+
+        btn.addEventListener('click', () => {
+            clickCount++;
+            const wonders = [
+                '🎉 你按了一次！', 
+                '⚡ 又一次！', 
+                '🔥 你怎么知道代码是AI写的。',
+                '💡 请输入文本。',
+                '🚀 关注憨岭喵~~在Pixiv,Bilibili,以及Github!!!'
+            ];      
+            msg.innerText = wonders[clickCount % wonders.length];
+            btn.innerText = `✨ 已经按了 ${clickCount} 下 ✨`;
+        });
+    </script>
+</body>
+</html>
